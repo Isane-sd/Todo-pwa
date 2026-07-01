@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Списки и заметки</title>
+<meta name="theme-color" content="#E8A33D" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- LIST VIEW -->
+  <section id="view-list">
+    <header class="header">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:10px;">
+        <div>
+          <h1>Списки</h1>
+          <p class="sub" id="list-count">0 пунктов</p>
+        </div>
+        <button id="update-btn" class="back-btn" style="padding-bottom:4px; white-space:nowrap;" title="Приложение работает офлайн и само не проверяет сеть. Нажмите, если залили новую версию на хостинг.">⟳ Обновить</button>
+      </div>
+    </header>
+    <div class="list" id="list-container"></div>
+    <div class="add-bar">
+      <div class="add-bar-inner">
+        <input id="new-item-input" class="add-input" type="text" placeholder="Новый пункт списка…" maxlength="200" />
+        <button id="add-item-btn" class="add-btn" aria-label="Добавить">+</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL VIEW -->
+  <section id="view-detail" class="hidden">
+    <header class="header">
+      <div class="back-row">
+        <button class="back-btn" id="back-btn">‹ Назад</button>
+      </div>
+    </header>
+    <div class="detail">
+      <div class="detail-title-row">
+        <textarea id="detail-title" class="detail-title" rows="1" maxlength="200"></textarea>
+      </div>
+      <p class="meta" id="detail-meta"></p>
+
+      <div class="section-label">Комментарий</div>
+      <textarea id="detail-comment" class="comment-box" placeholder="Добавьте заметку, детали, контекст…"></textarea>
+      <p class="save-hint" id="save-hint"></p>
+
+      <div class="section-label">Фотографии</div>
+      <div class="gallery" id="gallery-container">
+        <label class="add-photo" for="photo-input">
+          <span style="font-size:22px;">＋</span>
+          <span>фото</span>
+        </label>
+        <input type="file" id="photo-input" accept="image/*" multiple style="display:none" />
+      </div>
+
+      <div class="danger-zone">
+        <button class="delete-btn" id="delete-item-btn">Удалить пункт списка</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="lightbox hidden" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
